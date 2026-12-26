@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ChainDB — Serverless JSON documents on EVM chains</title>
+    <meta
+      name="description"
+      content="ChainDB is a serverless JSON document database for EVM chains: wallet-free on-chain reads, client-side encrypted personal collections, atomic batches, resumable migration, and manifest-driven multi-chain support."
+    />
+    <meta name="theme-color" content="#08111f" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./assets/hljs.css" />
+    <link rel="stylesheet" href="./assets/landing.css" />
+  </head>
+  <body>
+    <div class="page-bg" aria-hidden="true">
+      <div class="orb orb-a"></div>
+      <div class="orb orb-b"></div>
+      <div class="grid-fade"></div>
+    </div>
+
+    <header class="site-header" id="top">
+      <div class="container header-inner">
+        <a class="brand" href="#top" aria-label="ChainDB home">
+          <img src="./favicon.svg" alt="" width="34" height="34" />
+          <span>Chain<span class="brand-accent">DB</span></span>
+        </a>
+        <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="siteNav" aria-label="Toggle navigation">
+          <span></span><span></span><span></span>
+        </button>
+        <nav class="site-nav" id="siteNav" aria-label="Main navigation">
+          <a href="#why">Why</a>
+          <a href="#features">Features</a>
+          <a href="#code">Code</a>
+          <a href="#architecture">Architecture</a>
+          <a href="#testnet">Testnet</a>
+          <a class="nav-docs" href="./docs/">Developer Docs <span aria-hidden="true">→</span></a>
+        </nav>
+      </div>
+      <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+    </header>
+
+    <main>
+      <section class="hero container" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="dot"></span> v0.1 reference implementation · verified on Monad Testnet</div>
+          <h1 id="hero-title">A database that <span class="gradient-text">lives on-chain.</span></h1>
+          <p class="lede">
+            Store JSON documents on any EVM chain. Read them from a fresh browser with nothing but RPC.
+            No servers, no indexers, no accounts — and personal notes stay encrypted end to end.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="./docs/">Read the developer docs <span aria-hidden="true">→</span></a>
+            <a class="btn btn-ghost" href="#testnet">See the live testnet</a>
+          </div>
+          <dl class="hero-stats" aria-label="Key properties">
+            <div><dt>O(1)</dt><dd>point reads from current state</dd></div>
+            <div><dt>4 KiB</dt><dd>bounded document envelopes</dd></div>
+            <div><dt>AES-256-GCM</dt><dd>local client-side encryption</dd></div>
+            <div><dt>25 ops</dt><dd>atomic bounded batches</dd></div>
+          </dl>
+        </div>
+        <div class="hero-panel" aria-label="Wallet-free read example">
+          <div class="panel-top">
+            <span class="traffic"></span><span class="traffic"></span><span class="traffic"></span>
+            <span class="panel-title">reader.ts</span>
+            <span class="panel-tag">wallet-free</span>
+          </div>
+          <div class="code-shell"><div class="code-head"><span class="code-lang">ts</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="hljs language-ts"><span class="hljs-keyword">import</span> { connect, doc, getDoc } <span class="hljs-keyword">from</span> <span class="hljs-string">&quot;@chaindb/sdk&quot;</span>;
+
+<span class="hljs-comment">// No wallet, account, gateway or indexer.</span>
+<span class="hljs-comment">// Just a locator, a manifest and an RPC endpoint.</span>
+<span class="hljs-keyword">const</span> reader = <span class="hljs-keyword">await</span> <span class="hljs-title function_">connect</span>({ locator, rpcUrl });
+
+<span class="hljs-keyword">const</span> snap = <span class="hljs-keyword">await</span> <span class="hljs-title function_">getDoc</span>(<span class="hljs-title function_">doc</span>(reader, <span class="hljs-string">&quot;settings&quot;</span>, <span class="hljs-string">&quot;checkout&quot;</span>));
+
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(snap.<span class="hljs-title function_">exists</span>()); <span class="hljs-comment">// true</span>
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(snap.<span class="hljs-title function_">data</span>());   <span class="hljs-comment">// { enabled: true, rollout: 0.2 }</span>
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(snap.<span class="hljs-property">revision</span>); <span class="hljs-comment">// 1 (pinned block identity included)</span></code></pre></div>
+          <div class="panel-foot">
+            <span><strong>0</strong> signatures</span>
+            <span><strong>0</strong> hosted services</span>
+            <span><strong>1</strong> pinned block</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="chain-strip" aria-label="Supported and planned EVM networks">
+        <div class="container chain-strip-inner">
+          <span class="strip-label">Built for any EVM</span>
+          <span class="chain-pill">Ethereum <em>profile</em></span>
+          <span class="chain-pill">Base <em>profile</em></span>
+          <span class="chain-pill">Arbitrum One <em>profile</em></span>
+          <span class="chain-pill">MegaETH <em>profile</em></span>
+          <span class="chain-pill chain-live">Monad Testnet <em>live</em></span>
+          <span class="chain-pill">Monad <em>candidate</em></span>
+          <span class="chain-pill">Gnosis <em>fallback</em></span>
+        </div>
+      </section>
+
+      <section class="section container" id="why" aria-labelledby="why-title">
+        <div class="section-head">
+          <span class="kicker">Why ChainDB</span>
+          <h2 id="why-title">The read path is the product.</h2>
+          <p>
+            Most "web3 databases" still need a server, an indexer, or a wallet to read a value. ChainDB puts
+            current state on-chain and keeps the client in charge of encoding, keys, and queries.
+          </p>
+        </div>
+        <div class="why-grid">
+          <article class="why-card reveal">
+            <div class="why-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2.6"/></svg>
+            </div>
+            <h3>Wallet-free, server-free reads</h3>
+            <p>
+              A locator, a deployment manifest, and any compatible RPC endpoint are enough. Contract views serve
+              current state — no historical log replay, no gateway, no ChainDB account.
+            </p>
+          </article>
+          <article class="why-card reveal">
+            <div class="why-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.3" fill="currentColor"/></svg>
+            </div>
+            <h3>Personal mode encrypts before the network</h3>
+            <p>
+              AES-256-GCM with a fresh nonce per write and canonical AAD bound to chain, deployment, database,
+              collection, document, format, key ID, and revision. RPC providers only ever see ciphertext.
+            </p>
+          </article>
+          <article class="why-card reveal">
+            <div class="why-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 17V7l8-4 8 4v10l-8 4-8-4Z"/><path d="M4 7l8 4 8-4M12 11v10"/></svg>
+            </div>
+            <h3>One protocol, many EVM chains</h3>
+            <p>
+              Chain logic stays out of the contract. Per-chain manifests declare chain ID, deployment identity,
+              confirmations, fees, RPC requirements, and bounds; clients validate all of it before signing.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section container" id="features" aria-labelledby="features-title">
+        <div class="section-head">
+          <span class="kicker">Feature set</span>
+          <h2 id="features-title">Small surface. Serious guarantees.</h2>
+          <p>Everything in the v0.1 reference implementation, built to be bounded and predictable.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card reveal">
+            <span class="feature-tag">01 · Reads</span>
+            <h3>Current-state retrieval</h3>
+            <p>O(1) document lookup, ≤50-ID page enumeration, pinned-block reads, and explicit stale/incomplete read errors.</p>
+          </article>
+          <article class="feature-card reveal">
+            <span class="feature-tag">02 · SDK</span>
+            <h3>Firestore-style subset</h3>
+            <p><code>connect</code>, <code>collection</code>, <code>doc</code>, <code>getDoc</code>, <code>setDoc</code>, <code>addDoc</code>, <code>updateDoc</code>, <code>deleteDoc</code>, queries, listeners and write status — with explicit rejected differences.</p>
+          </article>
+          <article class="feature-card reveal">
+            <span class="feature-tag">03 · Security</span>
+            <h3>Encrypted by construction</h3>
+            <p>Random per-collection keys, encrypted backup keystore, recovery verification gate, lock/clear, and fail-closed decryption on bad tags or AAD.</p>
+          </article>
+          <article class="feature-card reveal">
+            <span class="feature-tag">04 · Consistency</span>
+            <h3>Revisions that survive deletes</h3>
+            <p>Per-path revisions are monotonic through deletion and recreation. Stale conditional writes return <code>conflict</code>; nothing is silently overwritten.</p>
+          </article>
+          <article class="feature-card reveal">
+            <span class="feature-tag">05 · Batches</span>
+            <h3>Atomic writes & resumable migration</h3>
+            <p>Bounded atomic batches (25 ops / 64 KiB), chunked import jobs with checkpoints, idempotent resume, conflict reporting, and target-bound re-encryption.</p>
+          </article>
+          <article class="feature-card reveal">
+            <span class="feature-tag">06 · Limits</span>
+            <h3>Bounded once, enforced everywhere</h3>
+            <p>4 KiB envelopes and page/batch caps enforced on-chain; default query scan budget of 500 docs or 2 MiB with explicit overrides and <code>scan-limit</code> failures.</p>
+          </article>
+          <article class="feature-card reveal">
+            <span class="feature-tag">07 · Multi-chain</span>
+            <h3>Manifests, code identity, fees</h3>
+            <p>Chain profiles for Ethereum, Base, Arbitrum, MegaETH, Monad and Gnosis (plus testnets); pre-sign chain/code-identity checks; L2 data fee flagged when unestimated.</p>
+          </article>
+          <article class="feature-card reveal">
+            <span class="feature-tag">08 · Tooling</span>
+            <h3>Deploy, export, verify, migrate</h3>
+            <p>One CLI command deploys, verifies runtime bytecode, and writes a validated manifest. Export bundles decode independently; checkpoints never hold keys or plaintext.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section container" id="code" aria-labelledby="code-title">
+        <div class="section-head">
+          <span class="kicker">Developer experience</span>
+          <h2 id="code-title">The easy path is the safe path.</h2>
+          <p>Simple calls on the surface; validation, estimates, encryption and recovery built underneath.</p>
+        </div>
+        <div class="code-tabs reveal" data-tabs>
+          <div class="tab-bar" role="tablist" aria-label="Code examples">
+            <button class="tab is-active" role="tab" aria-selected="true" data-tab="read">Read (no wallet)</button>
+            <button class="tab" role="tab" aria-selected="false" data-tab="write">Write with estimate</button>
+            <button class="tab" role="tab" aria-selected="false" data-tab="personal">Encrypt & backup</button>
+            <button class="tab" role="tab" aria-selected="false" data-tab="batch">Batch & migration</button>
+            <button class="tab" role="tab" aria-selected="false" data-tab="deploy">Deploy CLI</button>
+          </div>
+          <div class="tab-panel is-active" data-panel="read" role="tabpanel">
+            <div class="code-shell"><div class="code-head"><span class="code-lang">ts</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="hljs language-ts"><span class="hljs-keyword">import</span> { connect, doc, getDoc, collection, enumeratePage } <span class="hljs-keyword">from</span> <span class="hljs-string">&quot;@chaindb/sdk&quot;</span>;
+
+<span class="hljs-comment">// A visitor needs no wallet, account or hosted service.</span>
+<span class="hljs-keyword">const</span> reader = <span class="hljs-keyword">await</span> <span class="hljs-title function_">connect</span>({ locator, rpcUrl });
+
+<span class="hljs-keyword">const</span> snap = <span class="hljs-keyword">await</span> <span class="hljs-title function_">getDoc</span>(<span class="hljs-title function_">doc</span>(reader, <span class="hljs-string">&quot;settings&quot;</span>, <span class="hljs-string">&quot;checkout&quot;</span>));
+<span class="hljs-keyword">if</span> (snap.<span class="hljs-title function_">exists</span>()) <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(snap.<span class="hljs-title function_">data</span>());
+
+<span class="hljs-comment">// Bounded page from current state, pinned to one block.</span>
+<span class="hljs-keyword">const</span> page = <span class="hljs-keyword">await</span> <span class="hljs-title function_">enumeratePage</span>(<span class="hljs-title function_">collection</span>(reader, <span class="hljs-string">&quot;settings&quot;</span>), {
+  <span class="hljs-attr">offset</span>: <span class="hljs-number">0</span>,
+  <span class="hljs-attr">pageSize</span>: <span class="hljs-number">50</span>,
+});
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(page.<span class="hljs-property">ids</span>, page.<span class="hljs-property">total</span>, page.<span class="hljs-property">blockHash</span>);</code></pre></div>
+          </div>
+          <div class="tab-panel" data-panel="write" role="tabpanel" hidden>
+            <div class="code-shell"><div class="code-head"><span class="code-lang">ts</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="hljs language-ts"><span class="hljs-keyword">import</span> { connect, doc, estimateWrite, setDoc } <span class="hljs-keyword">from</span> <span class="hljs-string">&quot;@chaindb/sdk&quot;</span>;
+
+<span class="hljs-keyword">const</span> publisher = <span class="hljs-keyword">await</span> <span class="hljs-title function_">connect</span>({ locator, rpcUrl, manifest, wallet });
+<span class="hljs-keyword">const</span> flag = <span class="hljs-title function_">doc</span>(publisher, <span class="hljs-string">&quot;settings&quot;</span>, <span class="hljs-string">&quot;checkout&quot;</span>);
+<span class="hljs-keyword">const</span> value = { <span class="hljs-attr">enabled</span>: <span class="hljs-literal">true</span>, <span class="hljs-attr">rollout</span>: <span class="hljs-number">0.2</span> };
+
+<span class="hljs-comment">// Simulates the actual encoded operation and exposes fee assumptions.</span>
+<span class="hljs-keyword">const</span> quote = <span class="hljs-keyword">await</span> <span class="hljs-title function_">estimateWrite</span>(flag, value);
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>({
+  <span class="hljs-attr">encodedSize</span>: quote.<span class="hljs-property">encodedSize</span>,
+  <span class="hljs-attr">gasEstimate</span>: quote.<span class="hljs-property">gasEstimate</span>,
+  <span class="hljs-attr">complete</span>: quote.<span class="hljs-property">complete</span>,
+  <span class="hljs-attr">unestimatedComponents</span>: quote.<span class="hljs-property">unestimatedComponents</span>,
+  <span class="hljs-attr">totalWei</span>: quote.<span class="hljs-property">totalWei</span>,
+});
+
+<span class="hljs-comment">// Resolves at the manifest confirmation threshold; returns hash + revision.</span>
+<span class="hljs-keyword">if</span> (quote.<span class="hljs-property">complete</span> &amp;&amp; quote.<span class="hljs-property">totalWei</span> &lt;= budgetWei) {
+  <span class="hljs-keyword">const</span> result = <span class="hljs-keyword">await</span> <span class="hljs-title function_">setDoc</span>(flag, value);
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(result.<span class="hljs-property">hash</span>, result.<span class="hljs-property">revision</span>);
+}</code></pre></div>
+          </div>
+          <div class="tab-panel" data-panel="personal" role="tabpanel" hidden>
+            <div class="code-shell"><div class="code-head"><span class="code-lang">ts</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="hljs language-ts"><span class="hljs-keyword">import</span> {
+  connect, createPersonalCollection, doc, setDoc, getDoc,
+  exportKeyBackup, verifyKeyBackup, importKeyBackup,
+} <span class="hljs-keyword">from</span> <span class="hljs-string">&quot;@chaindb/sdk&quot;</span>;
+
+<span class="hljs-keyword">const</span> app = <span class="hljs-keyword">await</span> <span class="hljs-title function_">connect</span>({ locator, rpcUrl, manifest, wallet });
+<span class="hljs-keyword">const</span> notes = <span class="hljs-keyword">await</span> <span class="hljs-title function_">createPersonalCollection</span>(app, <span class="hljs-string">&quot;notes&quot;</span>);
+
+<span class="hljs-comment">// Backup + recovery verification are required before the first personal write.</span>
+<span class="hljs-keyword">const</span> backup = <span class="hljs-title function_">exportKeyBackup</span>(notes, { passphrase });
+<span class="hljs-title function_">verifyKeyBackup</span>(app, backup, { passphrase });
+
+<span class="hljs-comment">// Plaintext never leaves the client: AES-256-GCM + fresh nonce + canonical AAD.</span>
+<span class="hljs-keyword">await</span> <span class="hljs-title function_">setDoc</span>(<span class="hljs-title function_">doc</span>(notes, <span class="hljs-string">&quot;note-1&quot;</span>), { <span class="hljs-attr">title</span>: <span class="hljs-string">&quot;Private&quot;</span>, <span class="hljs-attr">body</span>: <span class="hljs-string">&quot;hello&quot;</span> });
+
+<span class="hljs-comment">// On a clean device: restore the encrypted keystore and decrypt locally.</span>
+<span class="hljs-keyword">const</span> clean = <span class="hljs-keyword">await</span> <span class="hljs-title function_">connect</span>({ locator, rpcUrl, manifest });
+<span class="hljs-title function_">importKeyBackup</span>(clean, backup, { passphrase });
+<span class="hljs-keyword">const</span> snap = <span class="hljs-keyword">await</span> <span class="hljs-title function_">getDoc</span>(<span class="hljs-title function_">doc</span>(clean, <span class="hljs-string">&quot;notes&quot;</span>, <span class="hljs-string">&quot;note-1&quot;</span>));
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(snap.<span class="hljs-title function_">data</span>()); <span class="hljs-comment">// decrypted locally</span>
+clean.<span class="hljs-title function_">lock</span>();             <span class="hljs-comment">// clears in-memory keys; reads now fail key-required</span></code></pre></div>
+          </div>
+          <div class="tab-panel" data-panel="batch" role="tabpanel" hidden>
+            <div class="code-shell"><div class="code-head"><span class="code-lang">ts</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="hljs language-ts"><span class="hljs-keyword">import</span> {
+  connect, createExport, verifyExport, runImportJob, writeBatch, doc,
+} <span class="hljs-keyword">from</span> <span class="hljs-string">&quot;@chaindb/sdk&quot;</span>;
+
+<span class="hljs-comment">// Atomic bounded batch: all operations + events, or all revert.</span>
+<span class="hljs-keyword">const</span> batch = <span class="hljs-title function_">writeBatch</span>(owner);
+batch.<span class="hljs-title function_">set</span>(<span class="hljs-title function_">doc</span>(owner, <span class="hljs-string">&quot;settings&quot;</span>, <span class="hljs-string">&quot;a&quot;</span>), { <span class="hljs-attr">n</span>: <span class="hljs-number">1</span> });
+batch.<span class="hljs-title function_">set</span>(<span class="hljs-title function_">doc</span>(owner, <span class="hljs-string">&quot;settings&quot;</span>, <span class="hljs-string">&quot;b&quot;</span>), { <span class="hljs-attr">n</span>: <span class="hljs-number">2</span> });
+<span class="hljs-keyword">const</span> result = <span class="hljs-keyword">await</span> batch.<span class="hljs-title function_">commit</span>(); <span class="hljs-comment">// { batchId, revisions, hash, receipt }</span>
+
+<span class="hljs-comment">// Export current records (raw ciphertext only for personal collections).</span>
+<span class="hljs-keyword">const</span> bundle = <span class="hljs-keyword">await</span> <span class="hljs-title function_">createExport</span>(owner, { <span class="hljs-attr">collections</span>: [<span class="hljs-string">&quot;settings&quot;</span>, <span class="hljs-string">&quot;notes&quot;</span>] });
+<span class="hljs-title function_">verifyExport</span>(bundle, { manifest });
+
+<span class="hljs-comment">// Chunked, resumable migration to another deployment/chain.</span>
+<span class="hljs-comment">// Personal records decrypt locally and re-encrypt bound to the target context.</span>
+<span class="hljs-keyword">const</span> report = <span class="hljs-keyword">await</span> <span class="hljs-title function_">runImportJob</span>(targetOwner, bundle, {
+  <span class="hljs-attr">sourceKeyStore</span>: owner.<span class="hljs-property">keyStore</span>,
+  <span class="hljs-attr">checkpointFile</span>: <span class="hljs-string">&quot;./migration-checkpoint.json&quot;</span>,
+  <span class="hljs-attr">chunkSize</span>: <span class="hljs-number">25</span>,
+});
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(report.<span class="hljs-property">imported</span>, report.<span class="hljs-property">alreadyProcessed</span>, report.<span class="hljs-property">conflicts</span>);</code></pre></div>
+          </div>
+          <div class="tab-panel" data-panel="deploy" role="tabpanel" hidden>
+            <div class="code-shell"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="hljs language-bash"><span class="hljs-comment"># Same command for Anvil, testnets and production.</span>
+node packages/cli/dist/cli.js deploy \
+  <span class="hljs-attr">--rpc-url</span> https://testnet-rpc.monad.xyz \
+  <span class="hljs-attr">--private-key-env</span> CHAINDB_PRIVATE_KEY \
+  <span class="hljs-attr">--profile</span> monad-testnet \
+  <span class="hljs-attr">--status</span> testnet \
+  <span class="hljs-attr">--out</span> ./deployments/monad-testnet.json
+
+<span class="hljs-comment"># Verify chain ID, deployed runtime code identity and deployment block.</span>
+node scripts/verify-deployment.mjs \
+  <span class="hljs-attr">--rpc-url</span> https://testnet-rpc.monad.xyz \
+  <span class="hljs-attr">--manifest</span> ./deployments/monad-testnet.json
+
+<span class="hljs-comment"># Register a logical database and print a portable locator.</span>
+node packages/cli/dist/cli.js register \
+  <span class="hljs-attr">--rpc-url</span> https://testnet-rpc.monad.xyz \
+  <span class="hljs-attr">--private-key-env</span> CHAINDB_PRIVATE_KEY \
+  <span class="hljs-attr">--manifest</span> ./deployments/monad-testnet.json</code></pre></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section container" id="architecture" aria-labelledby="architecture-title">
+        <div class="section-head">
+          <span class="kicker">Architecture</span>
+          <h2 id="architecture-title">Bounded on-chain state. Smart clients.</h2>
+          <p>Small contract, explicit protocol formats, and SDK behavior that never pretends a transaction succeeded.</p>
+        </div>
+        <div class="arch-diagram reveal" role="img" aria-label="ChainDB architecture: browser or Node client talks to RPC, contract stores current state, personal content is encrypted locally">
+          <div class="arch-node">
+            <span class="arch-label">Client · browser / Node</span>
+            <strong>SDK + CLI</strong>
+            <ul>
+              <li>path & JSON validation</li>
+              <li>local AES-256-GCM + AAD</li>
+              <li>queries, scan budgets, listeners</li>
+              <li>keystore backup & restore</li>
+            </ul>
+          </div>
+          <div class="arch-arrow" aria-hidden="true">→<span>JSON-RPC</span></div>
+          <div class="arch-node arch-node-accent">
+            <span class="arch-label">On-chain · any EVM</span>
+            <strong>ChainDB.sol</strong>
+            <ul>
+              <li>owner, mode, grants</li>
+              <li>live IDs + position map</li>
+              <li>monotonic per-path revisions</li>
+              <li>bounded views & atomic batches</li>
+            </ul>
+          </div>
+          <div class="arch-arrow" aria-hidden="true">→<span>events</span></div>
+          <div class="arch-node">
+            <span class="arch-label">Recovery</span>
+            <strong>Export & migrate</strong>
+            <ul>
+              <li>raw ciphertext export</li>
+              <li>independent decoding</li>
+              <li>resumable checkpoints</li>
+              <li>target-bound re-encryption</li>
+            </ul>
+          </div>
+        </div>
+        <div class="guarantee-list">
+          <div class="guarantee reveal"><span>01</span><div><strong>No privileged bypass.</strong> No global admin, upgrade proxy, fallback, or delegatecall. The owner controls only their own database; public editors are scoped and revocable.</div></div>
+          <div class="guarantee reveal"><span>02</span><div><strong>Fail closed.</strong> Malformed data, wrong keys, invalid tags, AAD mismatches, unknown versions, wrong networks, and unsupported options all surface explicit stable error codes with recovery guidance.</div></div>
+          <div class="guarantee reveal"><span>03</span><div><strong>Uncertain writes are never retried automatically.</strong> If confirmation times out you get <code>confirmation-unknown</code> and a transaction hash; look up the receipt and verify state first.</div></div>
+          <div class="guarantee reveal"><span>04</span><div><strong>Docs are a deliverable.</strong> Quickstarts, API reference, protocol/envelope/AAD vectors, independent decoding, security model, and testnet evidence ship with the code.</div></div>
+        </div>
+      </section>
+
+      <section class="section container" id="testnet" aria-labelledby="testnet-title">
+        <div class="testnet-card reveal">
+          <div class="testnet-copy">
+            <span class="kicker">Live on a real testnet</span>
+            <h2 id="testnet-title">Verified on Monad Testnet.</h2>
+            <p>
+              Deployed from the same CLI path used locally, verified byte-for-byte against its manifest, source-verified
+              on MonadVision and Monadscan, and exercised end to end with a wallet-free reader and encrypted personal data.
+            </p>
+            <div class="testnet-badges">
+              <span class="badge badge-green">● chain 10143</span>
+              <span class="badge">source verified</span>
+              <span class="badge">smoke suite passed</span>
+              <span class="badge">fixed-version contract</span>
+            </div>
+            <div class="testnet-actions">
+              <a class="btn btn-primary btn-sm" href="./docs/#getting-started-testnet-deployment">Testnet deployment guide</a>
+              <a class="btn btn-ghost btn-sm" href="./evidence/monad-testnet-evidence.json">Smoke evidence JSON</a>
+              <a class="btn btn-ghost btn-sm" href="https://testnet.monadscan.com/address/0x3d4f30ecbb796d95bb499ee402849d8653b89acd" target="_blank" rel="noreferrer">Monadscan ↗</a>
+            </div>
+          </div>
+          <div class="testnet-meta">
+            <div class="meta-row"><span>Network</span><strong>Monad Testnet</strong></div>
+            <div class="meta-row"><span>Contract</span><code>0x3d4f30ecbb796d95bb499ee402849d8653b89acd</code></div>
+            <div class="meta-row"><span>Deployment block</span><code>91547600</code></div>
+            <div class="meta-row"><span>Code identity</span><code>0xc27c1273…f003b8a3f</code></div>
+            <div class="meta-row"><span>Verified on</span><strong>MonadVision · Monadscan</strong></div>
+            <div class="meta-row"><span>Test suite</span><strong>40 Vitest · 10 Foundry</strong></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section container docs-cta" aria-labelledby="docs-cta-title">
+        <div class="docs-cta-inner reveal">
+          <div>
+            <span class="kicker">Go deeper</span>
+            <h2 id="docs-cta-title">Everything a developer needs, in one place.</h2>
+            <p>Detailed guides, complete API reference, envelope/AAD protocol spec, independent decoding vectors, security model, deployment, and migration runbooks.</p>
+          </div>
+          <div class="docs-cta-actions">
+            <a class="btn btn-primary" href="./docs/">Open developer documentation <span aria-hidden="true">→</span></a>
+            <div class="docs-links">
+              <a href="./docs/#getting-started-browser-quickstart">Browser quickstart</a>
+              <a href="./docs/#reference-api">SDK API reference</a>
+              <a href="./docs/#reference-protocol">Protocol & AAD format</a>
+              <a href="./docs/#guides-batch-and-import">Batch & migration</a>
+              <a href="./docs/#security">Security model</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="brand footer-brand">
+          <img src="./favicon.svg" alt="" width="26" height="26" />
+          <span>Chain<span class="brand-accent">DB</span></span>
+        </div>
+        <p class="footer-note">
+          v0.1 reference implementation · temporary demo site · testnet tokens have no value.
+          No permanent storage or guaranteed erasure claims; retention depends on the chain.
+        </p>
+        <div class="footer-links">
+          <a href="./docs/">Developer docs</a>
+          <a href="./docs/#reference-fee-report">Fee report</a>
+          <a href="./docs/#architecture-acceptance-evidence">Acceptance evidence</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="./assets/landing.js" defer></script>
+  </body>
+</html>

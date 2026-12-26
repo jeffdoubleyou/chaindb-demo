@@ -1,0 +1,164 @@
+{
+  "format": "chaindb-testnet-smoke",
+  "version": 1,
+  "startedAt": "2026-12-26T16:05:33.739Z",
+  "environment": {
+    "chainId": 10143,
+    "networkName": "Monad Testnet",
+    "rpcUrl": "https://testnet-rpc.monad.xyz",
+    "manifestPath": "./deployments/monad-testnet.json",
+    "manifestStatus": "testnet",
+    "contractAddress": "0x3d4f30ecbb796d95bb499ee402849d8653b89acd",
+    "deploymentBlock": 91547600,
+    "codeIdentity": "0xc27c12739120388bf924adbaea1de77623b810d9b8114054bc9be49f003b8a3f",
+    "protocolVersion": 1,
+    "deployer": "0xb7Bd61cf44de30080fAAB6249de5576a847f8ece",
+    "balanceBeforeWei": "679893502000000000",
+    "balanceAfterWei": "388874140000000000",
+    "spentWei": "291019362000000000"
+  },
+  "checks": {
+    "independentReaderConnected": true,
+    "estimate": {
+      "complete": true,
+      "unestimatedComponents": [],
+      "encodedSize": 86,
+      "gasEstimate": "280687",
+      "gasPrice": "122000000000",
+      "maxFeePerGas": "122000000000",
+      "totalWei": "34243814000000000",
+      "feeAssumptions": [
+        "Gas estimate multiplied by fee per gas (base + priority). L2 data fee not applicable per this profile."
+      ]
+    },
+    "setDocRevision": 1,
+    "walletFreeRead": {
+      "exists": true,
+      "dataMatches": true,
+      "revision": 1,
+      "blockNumber": 91548569,
+      "blockHash": "0x87f23549a5f5f4609138977a38bec358c5d3f012f6fb3383ee1202bb6908624e"
+    },
+    "staleConditionalWriteRejected": true,
+    "updateDocRevision": 2,
+    "updateDocDataMatches": true,
+    "enumeratePage": {
+      "ids": [
+        "checkout"
+      ],
+      "total": 1,
+      "blockNumber": 91548572
+    },
+    "query": {
+      "size": 1,
+      "ids": [
+        "checkout"
+      ],
+      "blockNumber": 91548573
+    },
+    "listener": {
+      "events": [
+        {
+          "revision": 2,
+          "exists": true,
+          "reset": false
+        },
+        {
+          "revision": 3,
+          "exists": true,
+          "reset": false
+        }
+      ],
+      "gotUpdate": true
+    },
+    "personal": {
+      "encrypted": true,
+      "decryptedMatches": true,
+      "noPlaintextMarkerInEnvelope": true,
+      "readerWithoutKeyRequiresKey": true,
+      "cleanDeviceRestore": true,
+      "lockClearsKeys": true
+    },
+    "batch": {
+      "revisions": [
+        1,
+        1
+      ],
+      "batchId": "0x300602a0c9a4b0c73760d90b0f45f9af2445d23cc9252a18629f288cd6bca09e"
+    },
+    "batchQueryIds": [
+      "batch-1",
+      "batch-2"
+    ],
+    "export": {
+      "valid": true,
+      "chainId": 10143,
+      "databaseId": "0xa98b5e96ff04b6321df61f25af5da191a5122b63268ced7c4e113bd5a3cf275c",
+      "blockNumber": 91548590,
+      "blockHash": "0xa39fd7d9c511bc204491b1f04c85f8cf85909a9e464e9943116d0e9985f8edc1",
+      "collections": 2,
+      "records": 4,
+      "publicRecords": 3,
+      "personalRecords": 1
+    },
+    "migration": {
+      "totalRecords": 4,
+      "imported": 4,
+      "alreadyProcessed": 0,
+      "conflicts": [],
+      "targetPublicMatches": true,
+      "targetPersonalDecrypts": true,
+      "targetCiphertextChanged": true
+    }
+  },
+  "transactions": [
+    {
+      "label": "registerDatabase",
+      "hash": "0xa8e9f295b6106dff8568ff1f9fa6811674c1821643b8d4d0a63d96af0981af3c"
+    },
+    {
+      "label": "setDoc checkout",
+      "hash": "0x37caef1fb1a547b638522b6ce8efcff09cedc949f9498c7f12279133ca0dc0a1",
+      "blockNumber": 91548568,
+      "gasUsed": "280687"
+    },
+    {
+      "label": "updateDoc checkout",
+      "hash": "0x30a9cf62121a18db6d15e0be5f9357c417adfc0c0b8022c7e9d8b151100fb9ca",
+      "blockNumber": 91548572,
+      "gasUsed": "82119"
+    },
+    {
+      "label": "listener updateDoc",
+      "hash": "0xf473a2a38bfb93e61813eb34f2c4da2e4b2261319a603be31db37607feb52983",
+      "blockNumber": 91548577,
+      "gasUsed": "79308"
+    },
+    {
+      "label": "personal setDoc",
+      "hash": "0x5f6f2f8e451ea66c697b44d28b06a726d2e38fff0a911560fa80ab6adeb6a280",
+      "blockNumber": 91548584,
+      "gasUsed": "293285"
+    },
+    {
+      "label": "batch commit",
+      "hash": "0x85a2a3744a11d252a87ddfd7345ec6310618723b6b054f56187d8f7469ac1a6f",
+      "blockNumber": 91548589,
+      "gasUsed": "481308"
+    },
+    {
+      "label": "registerDatabase target",
+      "hash": "0x04ad3d4cab424474184eef5eaa501d8ff719bd207d4ff49c86f16ba81ed66118"
+    }
+  ],
+  "timingsMs": {
+    "connect_validation_with_missing_database": 225.13,
+    "registerDatabase": 1178.05,
+    "createCollection": 1160.68,
+    "estimateWrite": 308.21,
+    "migration": 2410.9
+  },
+  "locator": "chaindb://10143/0x3d4f30ecbb796d95bb499ee402849d8653b89acd/v1/0xa98b5e96ff04b6321df61f25af5da191a5122b63268ced7c4e113bd5a3cf275c",
+  "finishedAt": "2026-12-26T16:05:48.723Z",
+  "success": true
+}

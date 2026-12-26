@@ -1,0 +1,82 @@
+{
+  "environment": {
+    "kind": "local Anvil",
+    "chainId": 31337,
+    "anvil": "1.11.0",
+    "note": "Local measurements only. No RPC provider or testnet/mainnet results are implied.",
+    "measuredAt": "2026-12-26T15:12:22.028Z"
+  },
+  "gas": {
+    "deploy": 2060083,
+    "registerDatabase": 90864,
+    "createCollection": 122662,
+    "insert": {
+      "64B": 264440,
+      "1KiB": 888675,
+      "4KiB": 2977423
+    },
+    "replaceSameSize": {
+      "64B": 61155,
+      "1KiB": 142490,
+      "4KiB": 400438
+    },
+    "grow64To4k": 2813938,
+    "shrink4kTo64": 541857,
+    "delete": 556921,
+    "setEditor": 50815,
+    "batch25": 4437618
+  },
+  "latency": {
+    "1": {
+      "pointReadMs": {
+        "avg": 1.44,
+        "p95": 2.11,
+        "runs": 30
+      },
+      "pageReadMs": {
+        "avg": 1.19,
+        "p95": 1.39,
+        "runs": 30,
+        "pageSize": 1
+      },
+      "fullScanMs": {
+        "avg": 2.15,
+        "runs": 3
+      }
+    },
+    "100": {
+      "pointReadMs": {
+        "avg": 1.21,
+        "p95": 1.49,
+        "runs": 30
+      },
+      "pageReadMs": {
+        "avg": 1.37,
+        "p95": 1.52,
+        "runs": 30,
+        "pageSize": 50
+      },
+      "fullScanMs": {
+        "avg": 60.13,
+        "runs": 3
+      }
+    },
+    "1000": {
+      "pointReadMs": {
+        "avg": 1.19,
+        "p95": 1.67,
+        "runs": 30
+      },
+      "pageReadMs": {
+        "avg": 1.09,
+        "p95": 1.2,
+        "runs": 30,
+        "pageSize": 50
+      },
+      "fullScanMs": {
+        "avg": 511.51,
+        "runs": 3
+      }
+    }
+  }
+}
