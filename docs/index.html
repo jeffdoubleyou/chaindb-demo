@@ -2491,6 +2491,8 @@ pnpm <span class="hljs-built_in">exec</span> tsc <span class="hljs-attr">--noEmi
 pnpm <span class="hljs-built_in">test</span>           <span class="hljs-comment"># builds + runs Vitest suite (spawns local Anvil instances)</span>
 pnpm <span class="hljs-built_in">test</span>:contracts <span class="hljs-comment"># cd packages/contracts &amp;&amp; forge test -vv</span>
 pnpm docs:check     <span class="hljs-comment"># links, API coverage, error coverage, manifest sync, no specs in code repo</span>
+pnpm build:site     <span class="hljs-comment"># build landing + detailed developer docs into site-dist/</span>
+node scripts/serve-site.mjs 4173  <span class="hljs-comment"># preview site locally</span>
 pnpm manifests:<span class="hljs-built_in">sync</span> <span class="hljs-comment"># sync packages/chain-adapters/src/manifests -&gt; manifests/chains</span>
 pnpm verify         <span class="hljs-comment"># typecheck + tests + contracts + docs check</span>
 </code></pre></div>
@@ -2507,6 +2509,7 @@ pnpm verify         <span class="hljs-comment"># typecheck + tests + contracts +
 <li><code>examples/</code> — runnable public-settings, personal-notebook, batch-migration + browser example</li>
 <li><code>test/</code> — integration/acceptance tests (T01–T13 coverage), CLI, adapters, parity</li>
 <li><code>docs/</code> — developer documentation, reference, security, architecture, ADRs, acceptance evidence</li>
+<li><code>site/</code> — single-page demo site source, detailed docs template, assets</li>
 <li><code>scripts/</code> — ABI export, manifest sync, docs verification, local benchmark</li>
 </ul>
 <h2 id="contributing-spec-driven-workflow">Spec-driven workflow<a class="heading-anchor" href="#contributing-spec-driven-workflow" aria-label="Link to section">#</a></h2>
