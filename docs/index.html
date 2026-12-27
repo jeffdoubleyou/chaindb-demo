@@ -55,6 +55,7 @@
             <div class="nav-group-title">Guides</div>
             <div class="nav-group-items">
               <a class="nav-doc-link" href="#guides">Guides</a>
+              <a class="nav-doc-link" href="#guides-why-chaindb">Why ChainDB</a>
               <a class="nav-doc-link" href="#guides-collections-and-visibility">Collections, Documents, and Visibility</a>
               <a class="nav-doc-link" href="#guides-encryption-and-backup">Personal Encryption, Keys, and Backup</a>
               <a class="nav-doc-link" href="#guides-queries-and-listeners">Queries, Scan Budgets, Paging, and Listeners</a>
@@ -548,6 +549,7 @@ node packages/cli/dist/cli.js deploy \
           <article class="markdown-body">
 <h1>Guides</h1>
 <ul>
+<li><a href="#guides-why-chaindb">Why ChainDB</a> — persistent, replicated, high-availability reads without infrastructure; general-purpose use cases and tradeoffs</li>
 <li><a href="#guides-collections-and-visibility">Collections, documents, and visibility</a></li>
 <li><a href="#guides-encryption-and-backup">Personal encryption, keys, and backup</a></li>
 <li><a href="#guides-queries-and-listeners">Queries, scan budgets, paging, and listeners</a></li>
@@ -556,6 +558,69 @@ node packages/cli/dist/cli.js deploy \
 <li><a href="#guides-migration">One-way chain-to-chain migration</a></li>
 <li><a href="#guides-compatibility">Firestore compatibility matrix</a></li>
 </ul>
+
+          </article>
+        </section>
+        <section class="doc-section" id="guides-why-chaindb">
+          <div class="doc-section-header"><span class="doc-section-kicker">Guides</span><h2 class="doc-section-title">Why ChainDB<a class="doc-section-anchor" href="#guides-why-chaindb" aria-label="Link to section">#</a></h2></div>
+          <article class="markdown-body">
+<h1>Why ChainDB</h1>
+<p>ChainDB is a <strong>general-purpose, chain-backed JSON document database</strong> for small, read-heavy datasets. It gives you persistent, replicated, highly available storage without running a database server, cache, gateway, or indexer — and without requiring your users to be part of a crypto application.</p>
+<p><strong>The EVM chain is the storage and replication layer, not a product category.</strong> You can use ChainDB for feature flags, application settings, reference tables, small public datasets, or private notes. Readers need only an RPC endpoint, not a wallet, token, or blockchain account.</p>
+<h2 id="guides-why-chaindb-what-makes-it-different">What makes it different<a class="heading-anchor" href="#guides-why-chaindb-what-makes-it-different" aria-label="Link to section">#</a></h2>
+<h3 id="guides-why-chaindb-persistent-and-replicated-by-the-network">Persistent and replicated by the network<a class="heading-anchor" href="#guides-why-chaindb-persistent-and-replicated-by-the-network" aria-label="Link to section">#</a></h3>
+<ul>
+<li>Documents live in the contract&#39;s current state on an EVM chain, replicated across the chain&#39;s node network.</li>
+<li>There is no ChainDB database server or managed backend to lose, patch, fail over, or back up. A fresh browser or Node.js process can read current records from chain state later.</li>
+<li>ChainDB does not operate a central read service: no ChainDB account, gateway, cache, or hosted indexer is required.</li>
+<li><strong>Caveat:</strong> retention and availability ultimately depend on the underlying chain and RPC providers. ChainDB does not promise permanent storage or guaranteed erasure; deletion removes only the current on-chain value, and previously published data may remain recoverable.</li>
+</ul>
+<h3 id="guides-why-chaindb-highly-available-read-path-without-infrastructure">Highly available read path without infrastructure<a class="heading-anchor" href="#guides-why-chaindb-highly-available-read-path-without-infrastructure" aria-label="Link to section">#</a></h3>
+<ul>
+<li>Reads are stateless: a portable locator, a deployment manifest, and any compatible RPC endpoint are enough.</li>
+<li>If your application server or hosting disappears, the data remains readable directly from the chain through any RPC provider. Switching RPC providers does not require migrating data.</li>
+<li>Reads can be pinned to a block for consistent snapshots and pagination. Reorganizations and provider failures are reported explicitly; stale or incomplete state is never silently returned.</li>
+<li><strong>Caveat:</strong> the first release assumes a trustworthy RPC endpoint for freshness and canonical chain data. Providers can withhold, throttle, or rate-limit requests; use an endpoint appropriate for your reliability needs.</li>
+</ul>
+<h3 id="guides-why-chaindb-effectively-free-reads-at-lower-volumes">Effectively free reads at lower volumes<a class="heading-anchor" href="#guides-why-chaindb-effectively-free-reads-at-lower-volumes" aria-label="Link to section">#</a></h3>
+<ul>
+<li>Reading consumes <strong>no transaction gas</strong> for the caller, and there is <strong>no ChainDB subscription or protocol read fee</strong>.</li>
+<li>At low volume, public/free RPC endpoints make reads effectively zero cost. Providers may charge or throttle at higher usage, so choose a provider plan that matches your traffic.</li>
+<li>Writes, grants, updates, deletions, and reverts pay normal chain gas. Estimates are advisory; a strict spending ceiling needs transaction fee limits and chain-specific data-fee handling (L2 data fees are currently reported as an unestimated component).</li>
+<li>No temporary infrastructure is needed to evaluate ChainDB: deploy locally on Anvil, then move the same workflow to a testnet or production EVM chain.</li>
+</ul>
+<h3 id="guides-why-chaindb-distributed-and-portable-across-any-evm-chain">Distributed and portable across any EVM chain<a class="heading-anchor" href="#guides-why-chaindb-distributed-and-portable-across-any-evm-chain" aria-label="Link to section">#</a></h3>
+<ul>
+<li>The contract ABI and SDK are chain-agnostic. Deploy the same contract version on any EVM-compatible chain and supply a manifest declaring chain ID, deployment identity, confirmations, fees, RPC requirements, and bounds.</li>
+<li>Initial profiles cover Ethereum, Base, Arbitrum One, and MegaETH, with Monad as the recommended inexpensive-storage L1 candidate and Gnosis Chain as the documented fallback. Testnet profiles and a verified Monad Testnet deployment are included.</li>
+<li>Clients validate chain ID, contract code identity, protocol version, and deployment identity before signing.</li>
+<li>No vendor lock-in and no chain-specific contract forks.</li>
+</ul>
+<h3 id="guides-why-chaindb-confidentiality-when-you-need-it">Confidentiality when you need it<a class="heading-anchor" href="#guides-why-chaindb-confidentiality-when-you-need-it" aria-label="Link to section">#</a></h3>
+<ul>
+<li>Public collections are readable by anyone.</li>
+<li>Personal collections encrypt content locally before simulation, signing, storage, or caching using AES-256-GCM with fresh nonces and canonical AAD bound to chain, deployment, database, collection, document, format, key ID, and revision.</li>
+<li>Encrypted keystore backup/restore, recovery verification, lock/clear, and fail-closed decryption are built in.</li>
+<li><strong>Caveat:</strong> metadata (wallet addresses, collection names, document IDs, timing, sizes, revisions, access patterns) remains visible; keep sensitive labels inside encrypted content.</li>
+</ul>
+<h2 id="guides-why-chaindb-good-fits">Good fits<a class="heading-anchor" href="#guides-why-chaindb-good-fits" aria-label="Link to section">#</a></h2>
+<ul>
+<li><strong>Application configuration and feature flags</strong> — small settings read by many visitors, with owner/editor-controlled writes.</li>
+<li><strong>Reference data and small read-heavy datasets</strong> — shared tables or JSON documents that don&#39;t justify a database server.</li>
+<li><strong>Personal notebooks and private notes</strong> — encrypted locally, searchable on the client.</li>
+<li><strong>Public project metadata and content</strong> — data that should remain readable even if a host goes offline.</li>
+<li><strong>Multi-chain deployments</strong> — same data model and SDK across EVM networks with manifest-driven chain profiles.</li>
+</ul>
+<h2 id="guides-why-chaindb-poor-fits-limitations">Poor fits / limitations<a class="heading-anchor" href="#guides-why-chaindb-poor-fits-limitations" aria-label="Link to section">#</a></h2>
+<ul>
+<li>High-frequency telemetry, rapid write streams, bulk media, or large binary attachments.</li>
+<li>Workloads requiring guaranteed deletion or erasure, or secrets that cannot tolerate permanent ciphertext exposure.</li>
+<li>Full Firebase/Firestore feature compatibility (compound queries, merge writes, field transforms, subcollections, Security Rules, offline writes, transaction callbacks).</li>
+<li>Applications that cannot tolerate dependency on an RPC provider or chain availability/retention. ChainDB v1 assumes a trustworthy RPC endpoint for freshness and canonical data; it does not include light-client proofs.</li>
+<li>Datasets beyond the bounded model (4 KiB envelopes, 50-ID pages, 25 ops / 64 KiB atomic batches, 500-doc / 2 MiB default query scan budget) should use chunked imports and explicit query budgets.</li>
+</ul>
+<h2 id="guides-why-chaindb-in-one-sentence">In one sentence<a class="heading-anchor" href="#guides-why-chaindb-in-one-sentence" aria-label="Link to section">#</a></h2>
+<p>ChainDB lets a small application get a persistent, replicated, highly available document store with zero infrastructure to operate and no protocol read fees at low volume — by using any EVM chain as the storage layer.</p>
 
           </article>
         </section>
@@ -2084,6 +2149,15 @@ node scripts/benchmark-local.mjs
           <article class="markdown-body">
 <h1>Architecture Overview</h1>
 <p><strong>Status</strong>: v0.1 reference implementation. The minimal Solidity contract is currently selected for the reference implementation; the MUD Store/World comparison required by FR-029 is not yet executed (see <a href="#architecture-backend-decision">backend decision</a> and <a href="#adr-0001-contract-backend">ADR-0001</a>).</p>
+<h2 id="architecture-overview-why-the-architecture-looks-like-this">Why the architecture looks like this<a class="heading-anchor" href="#architecture-overview-why-the-architecture-looks-like-this" aria-label="Link to section">#</a></h2>
+<p>ChainDB is designed as a general-purpose, high-availability document store with zero infrastructure for the application team:</p>
+<ul>
+<li><strong>Persistent &amp; replicated:</strong> documents live in on-chain contract state, replicated by the EVM chain&#39;s node network; there is no database server to back up, patch, or fail over.</li>
+<li><strong>Highly available independent read path:</strong> any fresh browser/Node client with an RPC endpoint can read current state; no ChainDB-operated backend, cache, gateway, or indexer is in the path. Switch RPC providers without migrating data.</li>
+<li><strong>Zero infrastructure, low-volume zero-fee reads:</strong> no servers to operate; reads consume no transaction gas and there is no protocol/subscription read fee. Public/free RPC endpoints cover low volumes; providers may charge/throttle at higher usage. Writes pay chain gas.</li>
+<li><strong>Distributed across any EVM:</strong> same contract ABI/SDK on any EVM chain via manifests; not tied to crypto applications or wallets for readers.</li>
+<li><strong>Caveats:</strong> retention/availability depend on the chain and RPC providers; ChainDB does not promise permanent storage or guaranteed erasure; v1 assumes a trustworthy RPC endpoint for freshness/canonical data. See <a href="#guides-why-chaindb">Why ChainDB</a>.</li>
+</ul>
 <h2 id="architecture-overview-components">Components<a class="heading-anchor" href="#architecture-overview-components" aria-label="Link to section">#</a></h2>
 <div class="code-shell"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="hljs language-text">packages/codec            IDs, segment validation, canonical JSON, envelopes, AAD, AES-256-GCM helpers, test vectors
 packages/contracts        ChainDB.sol (fixed-version minimal contract), Foundry tests, ABI export

@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>ChainDB — Serverless JSON documents on EVM chains</title>
+    <title>ChainDB — Persistent, high-availability JSON database on any EVM</title>
     <meta
       name="description"
-      content="ChainDB is a serverless JSON document database for EVM chains: wallet-free on-chain reads, client-side encrypted personal collections, atomic batches, resumable migration, and manifest-driven multi-chain support."
+      content="ChainDB is a general-purpose, chain-backed JSON document database: persistent replicated state, highly available reads with no infrastructure to run, no protocol read fees at low volume, optional client-side encryption, atomic batches, migration, and deployment on any EVM chain."
     />
     <meta name="theme-color" content="#08111f" />
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
@@ -31,6 +31,7 @@
         </button>
         <nav class="site-nav" id="siteNav" aria-label="Main navigation">
           <a href="#why">Why</a>
+          <a href="#use-cases">Use cases</a>
           <a href="#features">Features</a>
           <a href="#code">Code</a>
           <a href="#architecture">Architecture</a>
@@ -45,27 +46,28 @@
       <section class="hero container" aria-labelledby="hero-title">
         <div class="hero-copy">
           <div class="eyebrow"><span class="dot"></span> v0.1 reference implementation · verified on Monad Testnet</div>
-          <h1 id="hero-title">A database that <span class="gradient-text">lives on-chain.</span></h1>
+          <h1 id="hero-title">A database with <span class="gradient-text">no servers to run.</span></h1>
           <p class="lede">
-            Store JSON documents on any EVM chain. Read them from a fresh browser with nothing but RPC.
-            No servers, no indexers, no accounts — and personal notes stay encrypted end to end.
+            ChainDB keeps small JSON documents in persistent, replicated EVM chain state. Any browser or Node
+            client can read them with just an RPC endpoint — no database server, indexer, accounts, or infrastructure.
+            Low-volume reads incur no transaction fees, and the same model deploys on any EVM chain.
           </p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="./docs/">Read the developer docs <span aria-hidden="true">→</span></a>
             <a class="btn btn-ghost" href="#testnet">See the live testnet</a>
           </div>
           <dl class="hero-stats" aria-label="Key properties">
-            <div><dt>O(1)</dt><dd>point reads from current state</dd></div>
-            <div><dt>4 KiB</dt><dd>bounded document envelopes</dd></div>
-            <div><dt>AES-256-GCM</dt><dd>local client-side encryption</dd></div>
-            <div><dt>25 ops</dt><dd>atomic bounded batches</dd></div>
+            <div><dt>0 servers</dt><dd>database infra to operate</dd></div>
+            <div><dt>O(1)</dt><dd>point reads from replicated state</dd></div>
+            <div><dt>No read fees</dt><dd>no protocol or subscription read fee; no tx gas for readers</dd></div>
+            <div><dt>AES-256-GCM</dt><dd>optional local encryption for personal collections</dd></div>
           </dl>
         </div>
         <div class="hero-panel" aria-label="Wallet-free read example">
           <div class="panel-top">
             <span class="traffic"></span><span class="traffic"></span><span class="traffic"></span>
             <span class="panel-title">reader.ts</span>
-            <span class="panel-tag">wallet-free</span>
+            <span class="panel-tag">no server</span>
           </div>
           <div class="code-shell"><div class="code-head"><span class="code-lang">ts</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="hljs language-ts"><span class="hljs-keyword">import</span> { connect, doc, getDoc } <span class="hljs-keyword">from</span> <span class="hljs-string">&quot;@chaindb/sdk&quot;</span>;
 
@@ -79,9 +81,9 @@
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(snap.<span class="hljs-title function_">data</span>());   <span class="hljs-comment">// { enabled: true, rollout: 0.2 }</span>
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(snap.<span class="hljs-property">revision</span>); <span class="hljs-comment">// 1 (pinned block identity included)</span></code></pre></div>
           <div class="panel-foot">
-            <span><strong>0</strong> signatures</span>
-            <span><strong>0</strong> hosted services</span>
-            <span><strong>1</strong> pinned block</span>
+            <span><strong>0</strong> wallets</span>
+            <span><strong>0</strong> servers to operate</span>
+            <span><strong>0</strong> protocol read fees</span>
           </div>
         </div>
       </section>
@@ -102,42 +104,96 @@
       <section class="section container" id="why" aria-labelledby="why-title">
         <div class="section-head">
           <span class="kicker">Why ChainDB</span>
-          <h2 id="why-title">The read path is the product.</h2>
+          <h2 id="why-title">Persistent, replicated, and available — without running infrastructure.</h2>
           <p>
-            Most "web3 databases" still need a server, an indexer, or a wallet to read a value. ChainDB puts
-            current state on-chain and keeps the client in charge of encoding, keys, and queries.
+            ChainDB is a general-purpose, chain-backed document database for small, read-heavy data. There is no
+            database server to provision, patch, back up, or keep online: state is replicated by the EVM chain itself,
+            and any client can read it directly through RPC. EVM is the storage layer — not a requirement that you
+            build a crypto app.
           </p>
         </div>
-        <div class="why-grid">
+        <div class="why-grid why-grid-four">
           <article class="why-card reveal">
             <div class="why-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2.6"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/><path d="M4.5 5.5v6c0 1.55 3.36 2.8 7.5 2.8s7.5-1.25 7.5-2.8v-6"/><path d="M4.5 11.5v6c0 1.55 3.36 2.8 7.5 2.8s7.5-1.25 7.5-2.8v-6"/></svg>
             </div>
-            <h3>Wallet-free, server-free reads</h3>
+            <h3>Persistent &amp; replicated by the network</h3>
             <p>
-              A locator, a deployment manifest, and any compatible RPC endpoint are enough. Contract views serve
-              current state — no historical log replay, no gateway, no ChainDB account.
+              Documents live in on-chain contract state, replicated across the chain's nodes. No single database
+              server to lose, restore, or babysit — a fresh browser can read current records later from chain state.
+              Retention depends on the selected chain; ChainDB makes no permanence or guaranteed-erasure claim.
             </p>
           </article>
           <article class="why-card reveal">
             <div class="why-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.3" fill="currentColor"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12h4l2.5-6 3 12 2.5-6h4"/><circle cx="20" cy="12" r="1.5" fill="currentColor"/></svg>
             </div>
-            <h3>Personal mode encrypts before the network</h3>
+            <h3>Highly available, independent reads</h3>
             <p>
-              AES-256-GCM with a fresh nonce per write and canonical AAD bound to chain, deployment, database,
-              collection, document, format, key ID, and revision. RPC providers only ever see ciphertext.
+              Reads are stateless: a locator, a deployment manifest, and any compatible RPC endpoint. No ChainDB
+              account, gateway, cache, or hosted indexer sits in the path. If your app or hosting disappears, the
+              data is still readable and you can switch RPC providers without migrating.
             </p>
           </article>
           <article class="why-card reveal">
             <div class="why-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 17V7l8-4 8 4v10l-8 4-8-4Z"/><path d="M4 7l8 4 8-4M12 11v10"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v9M9.2 10.2c0-1.2 1.2-1.9 2.8-1.9s2.8.7 2.8 1.9-1.1 1.7-2.8 2-2.8.8-2.8 2 1.2 1.9 2.8 1.9 2.8-.7 2.8-1.9"/></svg>
             </div>
-            <h3>One protocol, many EVM chains</h3>
+            <h3>No protocol read fees at low volume</h3>
             <p>
-              Chain logic stays out of the contract. Per-chain manifests declare chain ID, deployment identity,
-              confirmations, fees, RPC requirements, and bounds; clients validate all of it before signing.
+              Reads consume no transaction gas for the caller and there is no subscription or protocol read fee.
+              Free/public RPC endpoints make low-volume reads cost nothing; providers may charge or throttle at
+              higher usage. Writes pay normal chain gas — estimates expose fee assumptions and missing components.
             </p>
+          </article>
+          <article class="why-card reveal">
+            <div class="why-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="2.6"/><circle cx="5" cy="5" r="1.6"/><circle cx="19" cy="5" r="1.6"/><circle cx="5" cy="19" r="1.6"/><circle cx="19" cy="19" r="1.6"/><path d="m6.3 6.3 3.5 3.5M17.7 6.3l-3.5 3.5M6.3 17.7l3.5-3.5M17.7 17.7l-3.5-3.5"/></svg>
+            </div>
+            <h3>Distributed across any EVM chain</h3>
+            <p>
+              The same contract ABI and SDK work on any EVM-compatible chain through manifests declaring identity,
+              confirmations, fees, RPC requirements, and bounds. No vendor lock-in, no chain-specific contract forks,
+              and no wallet, token, or crypto account needed for readers.
+            </p>
+          </article>
+        </div>
+        <p class="why-note reveal">
+          <strong>Availability note:</strong> the read path inherits the availability of the chain and its RPC
+          providers. ChainDB v1 assumes a trustworthy RPC endpoint for freshness and canonical state; providers can
+          withhold or rate-limit requests. No permanent-storage or guaranteed-erasure promises are made.
+        </p>
+      </section>
+
+      <section class="section container" id="use-cases" aria-labelledby="usecases-title">
+        <div class="section-head">
+          <span class="kicker">Everyday applications</span>
+          <h2 id="usecases-title">You don't need to be building a crypto app.</h2>
+          <p>
+            If you have a small read-heavy dataset and don't want to run infrastructure, ChainDB fits. The EVM chain
+            is simply the persistence, replication, and availability layer underneath your app.
+          </p>
+        </div>
+        <div class="usecase-grid">
+          <article class="usecase-card reveal">
+            <span class="usecase-icon" aria-hidden="true">⚙</span>
+            <h3>Settings &amp; feature flags</h3>
+            <p>Publish app configuration once and let every visitor read it directly from RPC. Owners control writers; revocation applies on-chain.</p>
+          </article>
+          <article class="usecase-card reveal">
+            <span class="usecase-icon" aria-hidden="true">▤</span>
+            <h3>Reference data &amp; small datasets</h3>
+            <p>Shared JSON tables that don't justify a managed database: plans, labels, lookups, small public catalogs, or read-mostly app metadata.</p>
+          </article>
+          <article class="usecase-card reveal">
+            <span class="usecase-icon" aria-hidden="true">✎</span>
+            <h3>Private notebooks &amp; notes</h3>
+            <p>Personal collections encrypt locally before anything hits the network. Back up the key, restore on another device, and search locally.</p>
+          </article>
+          <article class="usecase-card reveal">
+            <span class="usecase-icon" aria-hidden="true">◎</span>
+            <h3>Resilient public data</h3>
+            <p>Configuration or metadata that stays readable from chain state even if your app server or hosting provider is unavailable.</p>
           </article>
         </div>
       </section>
@@ -151,8 +207,8 @@
         <div class="feature-grid">
           <article class="feature-card reveal">
             <span class="feature-tag">01 · Reads</span>
-            <h3>Current-state retrieval</h3>
-            <p>O(1) document lookup, ≤50-ID page enumeration, pinned-block reads, and explicit stale/incomplete read errors.</p>
+            <h3>Persistent, replicated retrieval</h3>
+            <p>O(1) current-state lookup from chain-replicated storage, ≤50-ID page enumeration, pinned-block reads, and explicit stale/incomplete read errors. No protocol read fee.</p>
           </article>
           <article class="feature-card reveal">
             <span class="feature-tag">02 · SDK</span>
@@ -181,8 +237,8 @@
           </article>
           <article class="feature-card reveal">
             <span class="feature-tag">07 · Multi-chain</span>
-            <h3>Manifests, code identity, fees</h3>
-            <p>Chain profiles for Ethereum, Base, Arbitrum, MegaETH, Monad and Gnosis (plus testnets); pre-sign chain/code-identity checks; L2 data fee flagged when unestimated.</p>
+            <h3>Any EVM chain, no lock-in</h3>
+            <p>Chain profiles for Ethereum, Base, Arbitrum, MegaETH, Monad and Gnosis (plus testnets); pre-sign chain/code-identity checks; L2 data fee flagged when unestimated. EVM is the replication layer, not a crypto-only use case.</p>
           </article>
           <article class="feature-card reveal">
             <span class="feature-tag">08 · Tooling</span>
@@ -405,6 +461,7 @@ node packages/cli/dist/cli.js register \
           <div class="docs-cta-actions">
             <a class="btn btn-primary" href="./docs/">Open developer documentation <span aria-hidden="true">→</span></a>
             <div class="docs-links">
+              <a href="./docs/#guides-why-chaindb">Why ChainDB</a>
               <a href="./docs/#getting-started-browser-quickstart">Browser quickstart</a>
               <a href="./docs/#reference-api">SDK API reference</a>
               <a href="./docs/#reference-protocol">Protocol & AAD format</a>
